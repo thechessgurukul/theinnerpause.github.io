@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Inner Pause | Spiritual Reflections</title>
+    <meta name="description" content="A minimalist digital sanctuary for spiritual reflection, mindful living, and the art of slowing down.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #a8d5f7;
+            --light-blue: #e8f4fb;
+            --dark-blue: #4a90a4;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #5a6c7d;
+            --border-color: #d4e8f0;
+            --accent-blue: #7bb8d4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-blue) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(168, 213, 247, 0.1);
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            font-family: 'Garamond', serif;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            font-style: italic;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Blog Section */
+        .blog-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--dark-blue);
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+        }
+
+        /* Blog Posts Grid */
+        .blog-posts {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .blog-post {
+            background: var(--light-gray);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 2px 12px rgba(168, 213, 247, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-post::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-blue), var(--accent-blue));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .blog-post:hover {
+            box-shadow: 0 8px 24px rgba(168, 213, 247, 0.15);
+            transform: translateY(-4px);
+            border-color: var(--primary-blue);
+        }
+
+        .blog-post:hover::before {
+            opacity: 1;
+        }
+
+        .post-date {
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .post-title {
+            font-size: 1.8rem;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .post-excerpt {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Post Meta and Actions */
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .stat-icon {
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+        }
+
+        /* Like Button */
+        .like-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: var(--white);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .like-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(168, 213, 247, 0.3);
+        }
+
+        .like-btn:active {
+            transform: scale(0.98);
+        }
+
+        .like-btn.liked {
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+        }
+
+        /* Share Buttons */
+        .share-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 4px 12px rgba(168, 213, 247, 0.2);
+        }
+
+        .share-btn.whatsapp:hover {
+            background: #25d366;
+            color: var(--white);
+            border-color: #25d366;
+        }
+
+        .share-btn.facebook:hover {
+            background: #1877f2;
+            color: var(--white);
+            border-color: #1877f2;
+        }
+
+        .share-btn.twitter:hover {
+            background: #000000;
+            color: var(--white);
+            border-color: #000000;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--light-blue), var(--white));
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+            color: var(--text-light);
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--dark-blue);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .tagline { font-size: 1.1rem; }
+            .container { padding: 2rem 1rem; }
+            .section-title { font-size: 1.5rem; }
+            .blog-post { padding: 1.5rem; }
+            .post-title { font-size: 1.4rem; }
+            .post-meta { flex-direction: column; align-items: flex-start; }
+            .post-stats { width: 100%; gap: 1.5rem; }
+            .share-buttons { width: 100%; justify-content: flex-start; }
+            header { padding: 2.5rem 1rem; }
+        }
+
+        /* Smooth animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .blog-post { animation: fadeIn 0.6s ease forwards; }
+        .blog-post:nth-child(1) { animation-delay: 0.1s; }
+        .blog-post:nth-child(2) { animation-delay: 0.2s; }
+        .blog-post:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .like-btn.pulse { animation: heartPulse 0.4s ease; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>The Inner Pause</h1>
+            <p class="tagline">Finding clarity in the space between thoughts.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="blog-section">
+            <h2 class="section-title">Latest Reflections</h2>
+            
+            <div class="blog-posts">
+                <article class="blog-post" data-post-id="1">
+                    <div class="post-date">February 23, 2026</div>
+                    <h3 class="post-title">The Art of Mindful Breathing</h3>
+                    <p class="post-excerpt">
+                        Discover how the simple act of conscious breathing can transform your entire being. In this exploration, we delve into ancient practices and modern science to understand why breath is the bridge between body and spirit.
+                    </p>
+                    
+                    <div class="post-meta">
+                        <div class="post-stats">
+                            <div class="stat">
+                                <span class="stat-icon">👁️</span>
+                                <span class="view-count">0</span> views
+                            </div>
+                            <div class="stat">
+                                <span class="stat-icon">💙</span>
+                                <span class="like-count">0</span> likes
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <button class="like-btn" onclick="toggleLike(event, 1)">
+                                <span>♡</span>
+                                <span>Like</span>
+                            </button>
+                            
+                            <div class="share-buttons">
+                                <a href="#" class="share-btn whatsapp" title="Share on WhatsApp" onclick="shareOnWhatsApp(event, 1)">📱</a>
+                                <a href="#" class="share-btn facebook" title="Share on Facebook" onclick="shareOnFacebook(event, 1)">f</a>
+                                <a href="#" class="share-btn twitter" title="Share on Twitter" onclick="shareOnTwitter(event, 1)">𝕏</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-post" data-post-id="2">
+                    <div class="post-date">February 20, 2026</div>
+                    <h3 class="post-title">Finding Peace in Solitude</h3>
+                    <p class="post-excerpt">
+                        Solitude is not loneliness; it is a sacred space where the soul can truly listen to itself. In our hyperconnected world, the ability to sit comfortably with oneself has become a rare and precious gift.
+                    </p>
+                    
+                    <div class="post-meta">
+                        <div class="post-stats">
+                            <div class="stat">
+                                <span class="stat-icon">👁️</span>
+                                <span class="view-count">0</span> views
+                            </div>
+                            <div class="stat">
+                                <span class="stat-icon">💙</span>
+                                <span class="like-count">0</span> likes
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <button class="like-btn" onclick="toggleLike(event, 2)">
+                                <span>♡</span>
+                                <span>Like</span>
+                            </button>
+                            
+                            <div class="share-buttons">
+                                <a href="#" class="share-btn whatsapp" title="Share on WhatsApp" onclick="shareOnWhatsApp(event, 2)">📱</a>
+                                <a href="#" class="share-btn facebook" title="Share on Facebook" onclick="shareOnFacebook(event, 2)">f</a>
+                                <a href="#" class="share-btn twitter" title="Share on Twitter" onclick="shareOnTwitter(event, 2)">𝕏</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-post" data-post-id="3">
+                    <div class="post-date">February 17, 2026</div>
+                    <h3 class="post-title">The Power of Gratitude</h3>
+                    <p class="post-excerpt">
+                        Gratitude is not merely a polite gesture; it is a transformative practice that rewires our brain and elevates our consciousness. When we acknowledge what we appreciate, we shift from scarcity to abundance.
+                    </p>
+                    
+                    <div class="post-meta">
+                        <div class="post-stats">
+                            <div class="stat">
+                                <span class="stat-icon">👁️</span>
+                                <span class="view-count">0</span> views
+                            </div>
+                            <div class="stat">
+                                <span class="stat-icon">💙</span>
+                                <span class="like-count">0</span> likes
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <button class="like-btn" onclick="toggleLike(event, 3)">
+                                <span>♡</span>
+                                <span>Like</span>
+                            </button>
+                            
+                            <div class="share-buttons">
+                                <a href="#" class="share-btn whatsapp" title="Share on WhatsApp" onclick="shareOnWhatsApp(event, 3)">📱</a>
+                                <a href="#" class="share-btn facebook" title="Share on Facebook" onclick="shareOnFacebook(event, 3)">f</a>
+                                <a href="#" class="share-btn twitter" title="Share on Twitter" onclick="shareOnTwitter(event, 3)">𝕏</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">© 2026 The Inner Pause. A space for spiritual reflection and growth.</p>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="#privacy">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeViews();
+            loadAllStats();
+        });
+
+        function initializeViews() {
+            const posts = document.querySelectorAll('.blog-post');
+            posts.forEach(post => {
+                const postId = post.getAttribute('data-post-id');
+                const viewKey = `views_post_${postId}`;
+                let views = localStorage.getItem(viewKey) ? parseInt(localStorage.getItem(viewKey)) : 0;
+                views++;
+                localStorage.setItem(viewKey, views);
+                updateViewCount(postId);
+            });
+        }
+
+        function loadAllStats() {
+            const posts = document.querySelectorAll('.blog-post');
+            posts.forEach(post => {
+                const postId = post.getAttribute('data-post-id');
+                updateViewCount(postId);
+                updateLikeCount(postId);
+                updateLikeButtonState(postId);
+            });
+        }
+
+        function updateViewCount(postId) {
+            const viewKey = `views_post_${postId}`;
+            const views = localStorage.getItem(viewKey) || 0;
+            const post = document.querySelector(`[data-post-id="${postId}"]`);
+            if (post) post.querySelector('.view-count').textContent = views;
+        }
+
+        function updateLikeCount(postId) {
+            const likeKey = `likes_post_${postId}`;
+            const likes = localStorage.getItem(likeKey) || 0;
+            const post = document.querySelector(`[data-post-id="${postId}"]`);
+            if (post) post.querySelector('.like-count').textContent = likes;
+        }
+
+        function updateLikeButtonState(postId) {
+            const likedKey = `liked_post_${postId}`;
+            const isLiked = localStorage.getItem(likedKey) === 'true';
+            const post = document.querySelector(`[data-post-id="${postId}"]`);
+            if (post) {
+                const btn = post.querySelector('.like-btn');
+                if (isLiked) {
+                    btn.classList.add('liked');
+                    btn.innerHTML = '<span>♥</span><span>Liked</span>';
+                } else {
+                    btn.classList.remove('liked');
+                    btn.innerHTML = '<span>♡</span><span>Like</span>';
+                }
+            }
+        }
+
+        function toggleLike(event, postId) {
+            event.preventDefault();
+            const likeKey = `likes_post_${postId}`;
+            const likedKey = `liked_post_${postId}`;
+            let likes = localStorage.getItem(likeKey) ? parseInt(localStorage.getItem(likeKey)) : 0;
+            let isLiked = localStorage.getItem(likedKey) === 'true';
+            
+            if (isLiked) {
+                likes--;
+                localStorage.setItem(likedKey, 'false');
+            } else {
+                likes++;
+                localStorage.setItem(likedKey, 'true');
+            }
+            
+            localStorage.setItem(likeKey, likes);
+            updateLikeCount(postId);
+            updateLikeButtonState(postId);
+            const btn = event.target.closest('.like-btn');
+            btn.classList.add('pulse');
+            setTimeout(() => btn.classList.remove('pulse'), 400);
+        }
+
+        function shareOnWhatsApp(event, postId) {
+            event.preventDefault();
+            const post = document.querySelector(`[data-post-id="${postId}"]`);
+            const title = post.querySelector('.post-title').textContent;
+            const url = window.location.href;
+            const text = `Check out this reflection: "${title}" on The Inner Pause - ${url}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareOnFacebook(event, postId) {
+            event.preventDefault();
+            const url = window.location.href;
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'width=600,height=400');
+        }
+
+        function shareOnTwitter(event, postId) {
+            event.preventDefault();
+            const post = document.querySelector(`[data-post-id="${postId}"]`);
+            const title = post.querySelector('.post-title').textContent;
+            const url = window.location.href;
+            const text = `Just read "${title}" on The Inner Pause. ${url}`;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+        }
+    </script>
+</body>
+</html>
